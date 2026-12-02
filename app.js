@@ -44,43 +44,43 @@ function visual(i) {
 function mirrorFeaturedCard() {
   return `<a class="project featured-project v23-mirror-card" data-track="finance ai" href="#case-5">
     <div class="featured-body">
-      <div class="project-meta">01 / ${t('AI 产品 × 金融投研工作台 · 独立产品与全栈开发', 'AI PRODUCT × FINTECH WORKBENCH · INDEPENDENT BUILD')}</div>
-      <h3>${t('明镜台 · MirrorDesk：<br>A 股多维投研监测与防幻觉 AI 工作台', 'MirrorDesk:<br>A-Share Research Monitor &amp; Anti-Hallucination AI Workbench')}</h3>
+      <div class="project-meta">01 / ${t('自研投研与 AI 复盘工作台 · 把投资想法落地成工具', 'PERSONAL RESEARCH & AI WORKBENCH · IDEAS TO PRODUCT')}</div>
+      <h3>${t('明镜台 · MirrorDesk：<br>A 股投研框架与 AI 复盘工作台', 'MirrorDesk:<br>A-Share Investing Framework &amp; AI Review Workbench')}</h3>
       <div class="pm-four-grid">
         <div>
-          <small>01 · ${t('替谁省了哪一步', 'WORKFLOW SAVED')}</small>
-          <p>${t('把盘后跨平台翻看宽基 ETF、期货联动、20 个行业与研报的流程收拢到单一桌面，大幅缩短复盘与行业学习耗时。', 'Consolidates ETF flows, futures links, 20 sectors, and reports into one local desk to cut daily review time.')}</p>
+          <small>01 · ${t('投资视角与盘面资金', 'MARKET & FLOW LENS')}</small>
+          <p>${t('按“先看环境与资金，再看产业与个股”自建视角，每日盯宽基 ETF 申赎、MA10 广度、机构席位与六大类期货对 A 股板块映射，一眼看清盘面流向。', 'Tracks broad-based ETF flows, MA10 breadth, institutional seats, and 6 commodity futures mapped to A-share sectors to read market direction fast.')}</p>
         </div>
         <div>
-          <small>02 · ${t('规则与模型分工', 'RULES VS. LLM')}</small>
-          <p>${t('确定性脚本计算全市场指标并修复 12 项口径冲突；本地 AI 只负责研报/央行监管原文解读与多空辩论。', 'Deterministic code computes all metrics (12 formula conflicts fixed); local AI handles filings &amp; bull/bear synthesis.')}</p>
+          <small>02 · ${t('产业逻辑与个股深挖', 'INDUSTRY & STOCK LOGIC')}</small>
+          <p>${t('覆盖 AI 算力、半导体、机器人等 20 个板块，拆解产业链上下游并跟踪 GPU 租金等景气信号与公告，对重点个股做财报估值梳理与正反多空推演。', 'Covers 20 sectors (AI compute, semiconductors, robotics), tracking upstream/downstream logic, GPU rental signals, financials, and bull/bear debates.')}</p>
         </div>
         <div>
-          <small>03 · ${t('不稳怎么兜底', 'FALLBACK GUARDRAIL')}</small>
-          <p>${t('增设数值核验拦截（number_gate），AI 引用数字与底表不符即自动标出；个人成交默认隔离不发 AI。', 'number_gate flags any AI number deviating from verified tables; personal trade logs never leave local storage.')}</p>
+          <small>03 · ${t('用 AI 实现投研想法', 'AI FOR RESEARCH IDEAS')}</small>
+          <p>${t('用 FastAPI/TypeScript/React 结合 AI 亲手把个人投研思路做成每天真在用的桌面工具，让 AI 帮我批量读研报、拆解央行/监管政策并汇总我想看的信息。', 'Built with FastAPI/TS/React + AI to turn my investing workflow into a daily tool that synthesizes broker reports, policy filings, and custom views.')}</p>
         </div>
         <div>
-          <small>04 · ${t('可核验覆盖面', 'VERIFIED SCOPE')}</small>
-          <p>${t('覆盖 5,218 只标的日线、6 大类期货映射、50 日龙虎榜机构席位；仅作投研复盘，不含自动交易。', '5,218 daily equities, 6 commodity groups, 50-day LHB seats; strictly research-only with no auto-trading.')}</p>
+          <small>04 · ${t('复盘提效与持续学习', 'REVIEW & LEARNING LOOP')}</small>
+          <p>${t('把分散在多个终端的复盘流程收拢到一处、缩短盘后耗时，并借助 AI 持续拆解陌生行业情况与新的技术指标理论，不断迭代个人认知。', 'Consolidates fragmented post-close review workflows while using AI to continuously study new industries and technical/quantitative theories.')}</p>
         </div>
       </div>
       <div class="tags">
+        <span>${t('宽基 ETF · 期货板块联动', 'ETF Flows · Futures Link')}</span>
+        <span>${t('20 个硬科技产业拆解', '20 Industry Boards')}</span>
+        <span>${t('AI 研报解读与多空推演', 'AI Reports & Debate')}</span>
         <span>FastAPI · React · TypeScript</span>
-        <span>${t('12 项口径治理', '12 Metric Audits')}</span>
-        <span>${t('number_gate 防幻觉', 'number_gate Guardrail')}</span>
-        <span>${t('仅研究不含交易', 'Research-Only')}</span>
       </div>
-      <div class="project-link">${t('查看三层系统架构、实机截图与护栏复盘', 'View 3-layer architecture, live UI & guardrails')}<span>↗</span></div>
+      <div class="project-link">${t('查看明镜台实机界面与投研模块拆解', 'View live workbench UI & research modules')}<span>↗</span></div>
     </div>
     <div class="featured-visual" aria-hidden="true">
-      <div class="fv-top"><span>MIRRORDESK · LIVE UI</span><b>${t('确定性先行 · 受控 AI', 'Deterministic + AI')}</b></div>
+      <div class="fv-top"><span>MIRRORDESK · LIVE WORKBENCH</span><b>${t('投研框架 × AI 工具', 'Investing × AI')}</b></div>
       <div class="fv-preview"><img src="mirror/trend.png" alt="${t('明镜台全市场趋势与流动性筛选实机界面', 'MirrorDesk 5,218-stock trend and liquidity screener')}" loading="lazy"></div>
       <div class="fv-metrics">
-        <div><small>${t('全市场覆盖', 'Universe')}</small><strong>5,218</strong><span>${t('MA10 广度与流动性', 'Breadth & liquidity')}</span></div>
-        <div><small>${t('跨市场映射', 'Commodities')}</small><strong>6 ${t('大类', 'Groups')}</strong><span>${t('期货分位 → A股板块', 'Futures → A-shares')}</span></div>
-        <div><small>${t('底层口径治理', 'Data Audit')}</small><strong>12</strong><span>${t('缺失留空 · 防幻觉校验', 'No zero-fill · Gated')}</span></div>
+        <div><small>${t('产业链覆盖', 'Sectors')}</small><strong>20</strong><span>${t('AI算力/半导体/机器人等', 'AI, Semi, Robotics...')}</span></div>
+        <div><small>${t('跨市场联动', 'Commodities')}</small><strong>6 ${t('大类', 'Groups')}</strong><span>${t('期货分位 → A股板块', 'Futures → A-shares')}</span></div>
+        <div><small>${t('全市场跟踪', 'Universe')}</small><strong>5,218</strong><span>${t('MA10 广度与资金流向', 'Breadth & Flows')}</span></div>
       </div>
-      <div class="fv-foot"><span>DeepSeek / Local LLM Proxy</span><span>PERSONAL_TRADES_TO_AI = false</span></div>
+      <div class="fv-foot"><span>Python · FastAPI · TypeScript · React</span><span>${t('AI 辅助研报 / 政策 / 行业学习', 'AI Research & Learning')}</span></div>
     </div>
   </a>`;
 }
@@ -124,6 +124,7 @@ function trackProjects(filter) {
       html: `<a class="project" data-track="finance" href="#case-3">${visual(2)}<div class="project-body"><div class="project-meta">05 / ${t('投前尽调 · 可行性与风控核查', 'PRE-INVESTMENT DD · FEASIBILITY')}</div><h3>${titles[2][lang === 'zh' ? 0 : 1].replace('\n', '<br>')}</h3><p>${desc[2][lang === 'zh' ? 0 : 1]}</p><div class="tags">${getTags()[2].map((v) => `<span>${v}</span>`).join('')}</div><div class="project-link">${t('查看可行性核查案例', 'View feasibility case')}<span>↗</span></div></div></a>`
     },
     { track: ['ai'], html: routebuddyCard() },
+    { track: ['ai'], html: giftrightCard() },
     { track: ['ai'], html: ecomCard() }
   ];
   const filtered = filter === 'all' ? cards : cards.filter((c) => c.track.includes(filter));
@@ -207,7 +208,7 @@ function home() {
         <span>${t('深圳 · 12月20日可到岗 · 每周5天 · 可持续5个月', 'Shenzhen · Available Dec 20 · 5 days/wk · 5 months')}</span>
       </div>
       <h1>${t('李东霖<br><em>金融投研</em> × <em>AI 产品落地</em>', 'Donglin Li<br><em>Finance Research</em> × <em>AI Products</em>')}</h1>
-      <p class="intro">${t('港中深商业分析硕士（2028届）· 华师金融本科。经历横跨硬科技产投、券商 FOF/量化与 AI 全栈工具开发——不写泛泛报告、不做套壳 AI，擅长把复杂投研与业务规则做成可核验的研究结论和防幻觉工具。', 'M.S. in Business Analytics at CUHK-Shenzhen (2028) & Finance B.A. Bridging hard-tech investing, sell-side FOF/quant research, and full-stack AI tools grounded in deterministic guardrails.')}</p>
+      <p class="intro">${t('港中深商业分析硕士（2028届）· 华师金融本科。经历横跨硬科技产投、券商 FOF/量化与 AI 全栈工具开发——既有自己的投资视角与产业逻辑，也能亲手用 AI 把投研想法落地成每天真在用的生产力工具。', 'M.S. in Business Analytics at CUHK-Shenzhen (2028) & Finance B.A. Bridging hard-tech investing, sell-side FOF/quant research, and building personal AI tools that turn investing ideas into daily workflows.')}</p>
       <div class="actions v23-hero-actions">
         <a class="primary" href="downloads/Donglin_Li_Finance_Research_Resume.pdf" target="_blank" rel="noopener">${t('下载金融投研版 PDF', 'Finance Research PDF')} <span>↓</span></a>
         <a class="secondary v23-btn-ai" href="downloads/Donglin_Li_AI_FinTech_Product_Resume.pdf" target="_blank" rel="noopener">${t('下载 AI/金融产品版 PDF', 'AI & FinTech PM PDF')} <span>↓</span></a>
@@ -226,9 +227,9 @@ function home() {
         <span>${t('机构 FOF 与 5 只资管周报 + 多因子', 'FOF & 5-fund weekly reports')}</span>
       </a>
       <a class="v23-proof-card" href="#case-5">
-        <small>${t('明镜台 · 受控 AI 工作台', 'MIRRORDESK AI')}</small>
-        <strong>5,218</strong>
-        <span>${t('全市场日线 + 12 项口径修复与防幻觉', 'Equities · 12 audits · Guarded AI')}</span>
+        <small>${t('明镜台 · AI 投研工作台', 'MIRRORDESK AI')}</small>
+        <strong>20</strong>
+        <span>${t('产业板块 + 资金流向与 AI 复盘工具', 'Sectors · Flows · AI Review Tool')}</span>
       </a>
       <a class="v23-proof-card" href="#case-1">
         <small>${t('A 股指增 · 归因实证', 'QUANT AUDIT')}</small>
@@ -258,21 +259,21 @@ function home() {
   <section class="about" id="about">
     <div>
       <div class="eyebrow">HOW I WORK</div>
-      <h2>${t('先核清底表口径，<br>再用规则兜住 AI。', 'Audit definitions first.<br>Ground AI in rules.')}</h2>
+      <h2>${t('看懂产业与资金逻辑，<br>用 AI 把想法做成工具。', 'Understand market logic.<br>Turn ideas into AI tools.')}</h2>
     </div>
     <div class="about-content">
       <div class="principles">
         <div>
-          <b>01 / ${t('口径先于结论', 'Definitions before claims')}</b>
-          <p>${t('无论是补全收益基准、核查企业从验收到回款的收入质量，还是修复 12 项指标公式冲突，先保证分母和口径没错再下判断。', 'Align return bases, revenue-recognition chains, and metric formulas before drawing conclusions.')}</p>
+          <b>01 / ${t('产业与资金双视角', 'Industry & Flow Lens')}</b>
+          <p>${t('看公司不只看参数，沿着“客户验证→产线验收→确收与回款”拆商业化；看市场先看环境资金与期货板块联动，再落到产业景气与个股。', 'Connect technical specs to customer validation and cash flow, and read macro/capital flows before drilling into sectors and stocks.')}</p>
         </div>
         <div>
-          <b>02 / ${t('确定性兜底 AI', 'Deterministic-first AI')}</b>
-          <p>${t('大模型只做研报/政策归纳、意图重排与多空推演；所有行情计算与数值核验由确定性脚本和拦截规则兜底，拒绝黑盒幻觉。', 'Keep LLMs on synthesis and reranking while deterministic scripts and numerical gates prevent hallucinations.')}</p>
+          <b>02 / ${t('用数据与实证说话', 'Empirical Verification')}</b>
+          <p>${t('无论是 1,118 笔指增超额核验、30+ 份 FOF 周报，还是 7,364 个跨境商品清洗，都习惯用数据和回归把直觉变成可复现的判断。', 'From 1,118 excess-return intervals and 30+ FOF reports to 7,364 SKU records, ground every intuition in reproducible data.')}</p>
         </div>
         <div>
-          <b>03 / ${t('诚实标注边界', 'Transparent boundaries')}</b>
-          <p>${t('明确区分实证发现与未验证假设、离线研究与实盘交易，让每一条结论都经得起面试官和业务方追问。', 'Separate verified evidence from untested assumptions so every claim holds up under scrutiny.')}</p>
+          <b>03 / ${t('用 AI 放大投研与学习', 'AI as Research Leverage')}</b>
+          <p>${t('不只停留在对话提示词，而是用 Python/FastAPI/React 配合 AI 亲手搭出日常复盘工作台，加速读研报、学新行业与迭代技术指标理论。', 'Go beyond prompts—build real Python/FastAPI/React AI tools to speed up report reading, industry learning, and daily market review.')}</p>
         </div>
       </div>
     </div>
@@ -349,7 +350,7 @@ function resume() {
     <h2>${t('核心项目', 'Selected Projects')}</h2>
     <h3>${t('明镜台 · MirrorDesk（A 股投研与 AI 复盘工作台）｜独立产品与开发｜2026.11', 'MirrorDesk (A-Share Research & AI Workbench) | Independent Build | Nov 2026')}</h3>
     <ul>
-      <li>${t('针对盘后跨平台翻看行情与研报耗时痛点，用 FastAPI/TypeScript/React 构建本地投研桌面，整合宽基 ETF 申赎、6 大类期货映射与 20 个行业看板，修复 12 项口径冲突；行情全由确定性脚本计算，本地 AI 仅负责研报/央行监管原文解读与多空辩论，增设 number_gate 数值拦截且个人成交隔离不发 AI。', 'Built a local FastAPI/TS/React workbench unifying ETF flows, 6 futures classes, and 20 sector boards with 12 metric fixes; deterministic scripts compute all numbers while local AI handles filings & debate behind number_gate.')}</li>
+      <li>${t('按“先看环境与资金，再看产业与个股”的投资方法，用 FastAPI/TypeScript/React 结合 AI 独立搭出日常复盘工作台：整合宽基 ETF 申赎、机构席位、六大类期货板块联动与 20 个硬科技产业看板；接入 AI 辅助批量读研报、拆解政策原文、做重点个股多空推演并持续学习新行业与技术指标理论。', 'Built a personal FastAPI/TS/React + AI workbench around my investing framework—combining ETF flows, institutional seats, 6 commodity futures links, and 20 industry boards with AI-assisted report synthesis, policy reading, bull/bear debates, and continuous sector learning.')}</li>
     </ul>
     <h3>${t('A 股指数增强超额收益归因与风险监测研究｜独立研究｜2025.08—2026.11', 'A-Share Index Enhancement Attribution & Risk Study | Independent | 2025–2026')}</h3>
     <ul>
@@ -394,17 +395,19 @@ function render() {
   const isMirror = hash === '#case-5' || hash === '#case-5-internet';
   const isRouteBuddy = hash === '#case-6';
   const isFixedIncome = hash === '#case-7';
+  const isGiftRight = hash === '#case-8';
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.querySelectorAll('[data-zh]').forEach((el) => { el.textContent = el.dataset[lang]; });
   document.getElementById('lang').innerHTML = lang === 'zh' ? 'EN <span>↗</span>' : '中文 <span>↗</span>';
-  document.getElementById('app').innerHTML = isFixedIncome ? fixedIncomeCase() : isRouteBuddy ? routebuddyCase() : isMirror ? mirrorCase() : m ? detail(+m[1] - 1) : hash === '#resume' ? resume() : home();
-  document.title = (isFixedIncome ? t('固收+ 利率曲线与 BL 资产配置实证', 'Fixed-Income-Plus Yield Curve & BL Study') : isRouteBuddy ? t('RouteBuddy · 本地生活 AI 决策引擎', 'RouteBuddy · Local-Life AI Decision Engine') : isMirror ? t('明镜台 · MirrorDesk 机构投研与 AI 工作台', 'MirrorDesk · FinTech & AI Workbench') : m ? titles[+m[1] - 1][lang === 'zh' ? 0 : 1].replace('\n', lang === 'zh' ? '' : ' ') : t('李东霖 · 金融投研与 AI 产品作品集', 'Donglin Li · Finance & AI Portfolio')) + ' · Portfolio';
+  document.getElementById('app').innerHTML = isGiftRight ? giftrightCase() : isFixedIncome ? fixedIncomeCase() : isRouteBuddy ? routebuddyCase() : isMirror ? mirrorCase() : m ? detail(+m[1] - 1) : hash === '#resume' ? resume() : home();
+  document.title = (isGiftRight ? t('GiftRight · 智能送礼决策系统', 'GiftRight · AI Gift Decision System') : isFixedIncome ? t('固收+ 利率曲线与 BL 资产配置实证', 'Fixed-Income-Plus Yield Curve & BL Study') : isRouteBuddy ? t('RouteBuddy · 本地生活 AI 决策引擎', 'RouteBuddy · Local-Life AI Decision Engine') : isMirror ? t('明镜台 · MirrorDesk 机构投研与 AI 工作台', 'MirrorDesk · FinTech & AI Workbench') : m ? titles[+m[1] - 1][lang === 'zh' ? 0 : 1].replace('\n', lang === 'zh' ? '' : ' ') : t('李东霖 · 金融投研与 AI 产品作品集', 'Donglin Li · Finance & AI Portfolio')) + ' · Portfolio';
   document.querySelectorAll('[data-section]').forEach((a) => { a.onclick = (e) => { e.preventDefault(); document.getElementById(a.dataset.section)?.scrollIntoView(); }; });
   document.querySelectorAll('[data-fin-section]').forEach((a) => { a.onclick = (e) => { e.preventDefault(); document.getElementById(a.dataset.finSection)?.scrollIntoView(); }; });
   bindFinance();
   bindFixedIncome();
   bindMirror();
   bindRouteBuddy();
+  bindGiftRight();
   bindCopyButtons();
   bindTrackFilter();
   if (!/^#part-/.test(hash)) {
