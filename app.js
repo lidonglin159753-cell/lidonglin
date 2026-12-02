@@ -246,7 +246,7 @@ function home() {
         <span>${t('按你的招聘岗位切换视角，每项均附真实图表、实机界面或脱敏方法框架', 'Switch by hiring track — every case includes live UI, charts, or auditable methodology')}</span>
       </div>
       <div class="v23-filter-tabs" role="tablist" aria-label="Track filter">
-        <button type="button" class="v23-tab ${activeTrack === 'all' ? 'active' : ''}" data-filter="all">${t('全部精选 (7)', 'All (7)')}</button>
+        <button type="button" class="v23-tab ${activeTrack === 'all' ? 'active' : ''}" data-filter="all">${t('全部精选 (8)', 'All (8)')}</button>
         <button type="button" class="v23-tab ${activeTrack === 'finance' ? 'active' : ''}" data-filter="finance">${t('金融投研 · 战投 · 量化', 'Finance · VC · Quant')}</button>
         <button type="button" class="v23-tab ${activeTrack === 'ai' ? 'active' : ''}" data-filter="ai">${t('AI 产品 · 金融科技', 'AI & FinTech Product')}</button>
       </div>
