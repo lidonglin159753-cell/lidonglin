@@ -1,75 +1,30 @@
-const mirrorAuditRows = [
-  {
-    type: 'conflict',
-    typeLabel: '口径冲突',
-    metric: '砸盘系数 → 涨停分档系数',
-    source: '界面写着“按各档晋级率平均”，翻源码发现只是按涨停家数是否大于 50 简单给 5 或 2。',
-    fix: '改用当日真实涨停家数，名字也改成“涨停分档系数”，不再让人误以为是接力强度。'
-  },
-  {
-    type: 'estimate',
-    typeLabel: '估算改实数',
-    metric: '全市场上涨家数',
-    source: '历史数据靠指数涨跌幅反推，实时路径还存在按 5100 缩放或随机数兜底的情况。',
-    fix: '改成同日沪深北（SH/SZ/BJ）真实上涨家数直接加总，停掉所有估算和缩放路径。'
-  },
-  {
-    type: 'conflict',
-    typeLabel: '口径冲突',
-    metric: '炸板率',
-    source: '不同页面混用了三种算法：1 − 次日晋级率、炸板/涨停、炸板/(涨停+炸板)，互相打架。',
-    fix: '统一按日内真实 炸板池 / (涨停池 + 炸板池) 计算，不和次日溢价混在一起。'
-  },
-  {
-    type: 'conflict',
-    typeLabel: '口径冲突',
-    metric: '涨停溢价 → 晋级得分',
-    source: '公式实际是 successRate × 60 + avgBoardGain × 10，算出来是个分值，并不是真实收益率。',
-    fix: '更名为“晋级得分（分）”，标清样本日和次日验证日，并用脚本核对计算一致。'
-  },
-  {
-    type: 'missing',
-    typeLabel: '缺值防误判',
-    metric: '情绪周期与置信度',
-    source: '次日修复率缺失时代码写了 repair ?? 0，数据还没到就直接触发 < 20，把缺数判成“退潮期”。',
-    fix: '去掉默认补零。修复率或高位回撤数据没就绪时直接留空，不把缺数伪装成市场走弱。'
-  },
-  {
-    type: 'estimate',
-    typeLabel: '估算改实数',
-    metric: '沪深两市成交额',
-    source: '不同接口混用深证综指和深证成指，前一日数据缺失时还默认写死“存量震荡”。',
-    fix: '统一按沪深两市真实成交额（不含北交所）算变化率，缺前日数据时不强行给结论。'
-  }
-];
-
 const mirrorScreens = [
   {
-    tabZh: '01 同期高标对比',
-    tabEn: '01 Highboard Peers',
+    tabZh: '01 全市场趋势与流动性筛选',
+    tabEn: '01 Market Trend & Liquidity Screener',
+    url: 'mirror/trend.png',
+    titleZh: '明镜台 · 全市场 5,218 只标的 MA10 趋势与流动性容量筛选',
+    titleEn: 'MirrorDesk · 5,218-Stock Trend Persistence & Liquidity Screener',
+    capZh: '实机界面：基于本机全市场日线数据，按 MA10 持续天数、均线斜率、20 日动量、乖离率与 5 日均额（流动性容量门槛）分层筛选趋势标的，同步输出全市场收盘 ≥ MA10 广度（2,801 / 5,218），右上角集成受控本地 AI Agent 入口。',
+    capEn: 'Live workbench UI: screens 5,218 A-share equities on local daily bars across MA10 persistence, slope, 20-day momentum, deviation, and 5-day average turnover thresholds, alongside market-wide ≥MA10 breadth (2,801 / 5,218) and the local AI Agent trigger.'
+  },
+  {
+    tabZh: '02 机构席位与龙虎榜资金流',
+    tabEn: '02 Institutional Seat Flows (LHB)',
+    url: 'mirror/lhb.png',
+    titleZh: '明镜台 · 沪深京近 50 日龙虎榜与机构席位净买跟踪',
+    titleEn: 'MirrorDesk · 50-Day SH/SZ/BJ Institutional Seat Net-Buy Monitor',
+    capZh: '实机界面：汇总近 50 个交易日沪深京龙虎榜与机构席位明细，自动统计当日上榜家数（74 只）、机构介入个股（39 只）与机构合计净买额（+3.76 亿），支持剔除 ST、按机构净买排序及回查换手占比与上榜动因。',
+    capEn: 'Live workbench UI: aggregates 50 trading days of SH/SZ/BJ exchange disclosures, tracking listed names (74), institution-participated equities (39), and net institutional buy flow (+376M RMB) with ST exclusion and turnover attribution.'
+  },
+  {
+    tabZh: '03 横截面状态与完整性闸门',
+    tabEn: '03 Cross-Section & Completeness Gate',
     url: 'mirror/highboard.png',
-    titleZh: 'MirrorDesk · 同期高标对比与本地 DeepSeek Agent 实景',
-    titleEn: 'MirrorDesk · Highboard peer comparison & local DeepSeek Agent',
-    capZh: '实机截图：上方实时显示盘后各表采集进度（未齐备前不静默切日）；右上角接入本地 DeepSeek Agent；主区域按时间窗口和交易日列出四板主池与断板守线标的。',
-    capEn: 'Actual local interface: explicit post-close data completeness bar at top, key-isolated DeepSeek Agent on top right, and cross-sectional highboard groupings by trading day.'
-  },
-  {
-    tabZh: '02 情绪周期与涨停结构',
-    tabEn: '02 Sentiment & Limit-Up Mix',
-    url: 'mirror/sentiment-cycle.png',
-    titleZh: '情绪周期 · 涨停结构与首板占比（已关闭模拟与估算回退）',
-    titleEn: 'Sentiment Cycle · Limit-Up Structure & First-Board Share',
-    capZh: '整合联调实机界面：顶部显式标明“此入口已关闭模拟与估算回退”，按首板 / 2 板 / 3 板 / 4 板及以上堆叠展示真实连板结构与首板占比趋势。',
-    capEn: 'Real integration capture explicitly disabling simulated/estimated fallbacks, stacking 1st, 2nd, 3rd, and 4+ consecutive limit-up counts alongside first-board share.'
-  },
-  {
-    tabZh: '03 历史日 K 线与缺失不补零',
-    tabEn: '03 Daily K-Line & No Zero-Fill',
-    url: 'mirror/stock-kline.png',
-    titleZh: '市场与选股 · 未复权历史日 K 线（缺失不补 0）',
-    titleEn: 'Market & Screening · Unadjusted Daily K-Line (No Zero-Fill)',
-    capZh: '整合界面中的历史日线与个股列表：显式注明数据来源、采集时间与「非实时；缺失不补 0」原则，避免把数据缺口当成真实跌停或零值。',
-    capEn: 'Unadjusted historical daily candlesticks with explicit source timestamps and a "no zero-fill on missing data" discipline.'
+    titleZh: '明镜台 · 跨周期横截面监控与盘后数据采集完整性闸门',
+    titleEn: 'MirrorDesk · Cross-Sectional Monitoring & Post-Close Completeness Gate',
+    capZh: '实机界面：顶部显式展示盘后各基础表采集进度（36.4%）；在全量表齐备前整站锁定上一完整交易日，既防止缺失数据污染看板状态，也禁止将半成品数字喂给下游 AI 代理。',
+    capEn: 'Live workbench UI: surfaces real-time post-close table ingestion progress (36.4%), locking the entire workbench on the last complete trading day until all feeds arrive so neither dashboards nor AI agents consume partial data.'
   }
 ];
 
@@ -86,7 +41,7 @@ function mirrorGalleryHtml(isZh) {
       <div class="mirror-shot-bar">
         <span class="ms-dots"><i></i><i></i><i></i></span>
         <span class="ms-title" id="mirror-screen-title">${isZh ? first.titleZh : first.titleEn}</span>
-        <span class="ms-badge">${isZh ? 'ACTUAL UI' : 'LOCAL WORKBENCH'}</span>
+        <span class="ms-badge">${isZh ? 'LIVE WORKBENCH' : 'FINTECH × AI'}</span>
       </div>
       <img id="mirror-screen-img" src="${first.url}" alt="${isZh ? first.titleZh : first.titleEn}" loading="lazy">
       <figcaption id="mirror-screen-cap">${isZh ? first.capZh : first.capEn}</figcaption>
@@ -95,194 +50,150 @@ function mirrorGalleryHtml(isZh) {
 }
 
 function mirrorCase() {
-  if (lang !== 'zh') {
-    return `<a class="back" href="#projects">← Selected work</a>
-    <article class="finance-story mirror-story">
-      <div class="story-hero">
-        <div class="eyebrow">PERSONAL TOOLING / 05 · A-SHARE REVIEW WORKBENCH</div>
-        <h1>MirrorDesk (明镜台):<br>Can the numbers in a market review tool actually be trusted?</h1>
-        <p class="story-lead">When reviewing A-share market breadth and leading stocks after market close, two practical problems kept coming up: existing open-source tools quietly mixed indicator definitions (even turning missing data into “downturn” signals), and looking at one stock chart in isolation hides who else was leading that same day. I audited 12 core metrics against the source code, built peer comparison views, and wired in a local AI assistant for daily use.</p>
-        <div class="story-meta">
-          <span>Focus: Metric auditing · Cross-sectional peer views · Local AI workflow</span>
-          <span>Stack: Python · TypeScript · React · Local macOS App</span>
-          <span>Scope: Post-close review only (no trading / no alpha claims)</span>
-        </div>
-      </div>
-
-      ${mirrorGalleryHtml(false)}
-
-      <section class="story-section">
-        <div class="chapter">01 / WHAT I FIXED AND BUILT</div>
-        <h2>Start with clean numbers, then fix the review workflow</h2>
-        <div class="story-prose">
-          <p><strong>1. Source-code audit of 12 metrics:</strong> Replaced estimated market breadth with real SH/SZ/BJ counts, unified three conflicting broken-limit formulas, renamed a weighted score mislabeled as “return premium”, and blocked <code>repair ?? 0</code> so missing data stays blank instead of triggering false downturn labels.</p>
-          <p><strong>2. Cross-sectional peer views:</strong> Added side-by-side K-line/intraday comparison for two competing highboard stocks on the same day, a 10-day peer competition timeline, and inline K-line hover previews directly inside sentiment lists.</p>
-          <p><strong>3. Reliable local setup &amp; AI:</strong> Scheduled post-close snapshots at 15:15 / 15:35 around A-share trading hours, kept model API keys strictly in local system storage outside the browser, and tracked all modifications as replayable overlays.</p>
-        </div>
-        <div class="story-conclusion">
-          <h3>Scope &amp; limits</h3>
-          <p>This is a personal research and review tool built by extending open-source market UI components. It does not automate trading, has not been tested for predictive alpha, and leaves missing historical fields explicitly blank. Switch to 中文 (top right) for the full interactive metric audit table.</p>
-        </div>
-        <p style="margin-top:24px"><a class="secondary" href="#case-1">Read Case 01: Financial product performance &amp; risk monitoring →</a></p>
-      </section>
-    </article>`;
-  }
-
-  return `<a class="back" href="#projects">← 返回精选研究</a>
+  const isZh = lang === 'zh';
+  return `<a class="back" href="#projects">← ${isZh ? '返回精选研究与系统' : 'Selected work'}</a>
   <article class="finance-story mirror-story">
     <div class="story-hero">
-      <div class="eyebrow">RESEARCH TOOLING / 05 · A 股复盘工具与指标核验</div>
-      <h1>明镜台 · MirrorDesk：<br>收盘后看市场情绪，工具里的数字能直接信吗？</h1>
-      <p class="story-lead">每天收盘后复盘 A 股市场广度和强势股梯队时，我遇到两个很具体的麻烦：一是现成工具里的指标经常和字面意思对不上，甚至会把“数据没拉完”直接判成“市场退潮”；二是孤立看一只股票的 K 线，很难还原它当天在同批领涨股里排第几。于是我翻源码核验了 12 项核心指标，补上同期双股对照和盘后自动快照，接上本地 AI 助手，改成了自己每天在用的桌面复盘工具。</p>
+      <div class="eyebrow">FINTECH × AI WORKBENCH / 05 · BUY-SIDE RESEARCH INFRASTRUCTURE</div>
+      <h1>${isZh ? '明镜台 · MirrorDesk：<br>A 股多维机构投研监测与受控 AI 分析工作台' : 'MirrorDesk:<br>Multi-Asset A-Share Research Monitor &amp; Governed AI Workbench'}</h1>
+      <p class="story-lead">${isZh
+        ? '在二级市场日常投研中，跨市场数据割裂与通用大模型的不可控性是两大核心瓶颈：宽基 ETF 申赎、大宗商品期货、全市场趋势广度与龙虎榜机构席位散落在不同终端；而直接把原始行情丢给 LLM 极易引发数值幻觉、口径错配与持仓隐私外泄。MirrorDesk 以“确定性量化计算先行 + 受控脱敏 AI 代理”为核心架构，将跨资产资金监测、数据完整性闸门、事前预期复盘与带数值校验（number_gate）的多空推演整合为一套可日常运行的本地投研工作台。'
+        : 'Secondary-market research faces two structural gaps: cross-asset signals (broad-based ETF flows, commodities, market-wide breadth, and institutional seat flows) sit in siloed terminals, while feeding raw data into generic LLMs risks numerical hallucination and position-privacy leakage. MirrorDesk enforces a Deterministic-First + Governed AI architecture—unifying cross-asset monitoring, data completeness gates, pre-committed review cards, and number-verified AI bull/bear synthesis inside a single local workbench.'}</p>
       <div class="story-meta">
-        <span>解决的问题：指标口径失真 · 缺同期对手参照 · 盘后重复手工拉数</span>
-        <span>我的工作：12 项源码口径核验 · 高标双股与 10 日对手线 · 本机 AI 接入与一键启动</span>
-        <span>使用边界：仅作盘后复盘与笔记整理，不含下单，不宣称策略收益</span>
+        <span>${isZh ? '架构范式：Deterministic-First 数据层 + 统一脱敏本地 AI 代理（127.0.0.1:8791）' : 'Architecture: Deterministic-First Data Layer + Unified Sanitized Local AI Proxy'}</span>
+        <span>${isZh ? '技术栈：Python · FastAPI · TypeScript · React · Multi-Model LLM Routing' : 'Stack: Python · FastAPI · TypeScript · React · Multi-Model LLM Routing'}</span>
+        <span>${isZh ? '风控边界：number_gate 数值校验 · 官方监管白名单 · PERSONAL_TRADES_TO_AI = false' : 'Guardrails: number_gate fidelity · Regulatory whitelist · PERSONAL_TRADES_TO_AI = false'}</span>
       </div>
     </div>
 
-    <nav class="story-nav" aria-label="案例章节导航">
-      <a href="#m-audit" data-mirror-section="m-audit">01 先查数字对不对</a>
-      <a href="#m-ui" data-mirror-section="m-ui">02 界面长什么样</a>
-      <a href="#m-eng" data-mirror-section="m-eng">03 本地运行与 AI 怎么接稳</a>
-      <a href="#m-limits" data-mirror-section="m-limits">04 边界与说明</a>
-    </nav>
+    <div class="story-toc">
+      <a href="#m-arch" data-mirror-section="m-arch">01 / ${isZh ? '双层系统架构与设计取舍' : 'System Architecture'}</a>
+      <a href="#m-modules" data-mirror-section="m-modules">02 / ${isZh ? '四大投研监测模块与实机界面' : 'Research Modules & UI'}</a>
+      <a href="#m-ai" data-mirror-section="m-ai">03 / ${isZh ? 'AI 投研工作流与防幻觉护栏' : 'AI Workflow & Guardrails'}</a>
+      <a href="#m-scope" data-mirror-section="m-scope">04 / ${isZh ? '工程取舍与适用边界' : 'Trade-offs & Scope'}</a>
+    </div>
 
-    <section class="story-section" id="m-audit">
-      <div class="chapter">01 / CHECK THE NUMBERS FIRST</div>
-      <h2>先查数字对不对：翻源码核验 12 项指标</h2>
+    <section class="story-section" id="m-arch">
+      <div class="chapter">01 / SYSTEM ARCHITECTURE · WHY DETERMINISTIC-FIRST</div>
+      <h2>${isZh ? '把“算得准”交给确定性代码，把“归纳与推演”交给受控 AI' : 'Deterministic code for numbers; governed AI strictly for synthesis & reasoning'}</h2>
       <div class="story-prose">
-        <p>在复用开源行情面板搭建工具时，我没有直接拿上面的数字用，而是先像做量化归因一样把关键指标的计算逻辑翻了一遍。结果发现好几个如果不看源码根本察觉不到的坑：上涨家数有的路径是用指数反推的，炸板率在三个页面里用了三种公式，最误导人的是情绪周期判断——次日修复率还没拉下来时，代码直接写了 <code>repair ?? 0</code>，结果每次盘后数据未齐，系统就会给出一句“退潮期”。</p>
-        <p>下面列出 6 项改动最直接的口径记录，可以按问题类型筛选查看：</p>
+        <p>${isZh
+          ? '金融 AI 产品最常见的反模式是让大模型直接承担数据计算或状态判断。MirrorDesk 在架构上做硬隔离：所有指标计算、资金归因与广度统计全部在确定性数据层完成，并经完整性闸门校验后才形成只读上下文快照；AI 代理仅被授权在已核验的快照之上执行结构化复盘、多空论点推演与官方政策原文解读。'
+          : 'A common failure mode in financial AI products is letting LLMs compute metrics or infer market regimes from incomplete feeds. MirrorDesk enforces strict layer separation: all attribution, breadth, and flow metrics are calculated deterministically behind a completeness gate before reaching the AI proxy as read-only context.'}</p>
       </div>
 
-      <div class="audit-panel">
-        <div class="audit-toolbar">
-          <div class="audit-filters" role="group" aria-label="按问题类型筛选指标审计记录">
-            <button type="button" class="audit-btn" data-audit-filter="all" aria-pressed="true">全部 (6)</button>
-            <button type="button" class="audit-btn" data-audit-filter="conflict" aria-pressed="false">口径冲突 (3)</button>
-            <button type="button" class="audit-btn" data-audit-filter="estimate" aria-pressed="false">估算改实数 (2)</button>
-            <button type="button" class="audit-btn" data-audit-filter="missing" aria-pressed="false">缺值防误判 (1)</button>
+      <div class="arch-stack">
+        <div class="arch-layer">
+          <div class="arch-tag">LAYER 01 · DATA INTEGRITY &amp; INGESTION</div>
+          <div class="arch-main">
+            <strong>${isZh ? '多源行情、资金与监管信源层' : 'Multi-Source Market, Flow & Regulatory Feeds'}</strong>
+            <p>${isZh
+              ? '沪深宽基 ETF 份额与定期报告持仓 · 国内外六大类期货主力连续合约 · 全市场 5,218 只标的本机日线 · 沪深京 50 日龙虎榜席位 · 国内外央行/部委/交易所官方政策源。通过 12 项核心口径标准化与盘后完整性闸门阻断估算反推与静默补零，未齐备前整站锁定上一完整交易日。'
+              : 'SH/SZ broad-based ETF shares & institutional filings · 6 global/domestic commodity futures classes · 5,218-stock local daily bars · 50-day LHB seat disclosures · Official central-bank & regulatory feeds. Standardized across 12 core definitions behind a completeness gate that prevents silent zero-fill.'}</p>
           </div>
-          <span class="audit-count" id="mirror-audit-count">显示 6 / 6 项</span>
         </div>
-        <div class="story-table" style="margin:0;border:0;border-radius:0;box-shadow:none">
-          <table>
-            <thead>
-              <tr>
-                <th style="width:18%">指标</th>
-                <th style="width:12%">问题类型</th>
-                <th style="width:35%">原来怎么算的</th>
-                <th style="width:35%">我改成怎么算</th>
-              </tr>
-            </thead>
-            <tbody id="mirror-audit-tbody">
-              ${mirrorAuditRows.map(r => `<tr data-audit-type="${r.type}">
-                <td><strong>${r.metric}</strong></td>
-                <td><span class="audit-badge audit-${r.type}">${r.typeLabel}</span></td>
-                <td>${r.source}</td>
-                <td>${r.fix}</td>
-              </tr>`).join('')}
-            </tbody>
-          </table>
+        <div class="arch-arrow" aria-hidden="true">↓ ${isZh ? '只读确定性快照（齐备校验通过后释放）' : 'Read-only verified snapshot (released post-completeness check)'}</div>
+        <div class="arch-layer">
+          <div class="arch-tag">LAYER 02 · DETERMINISTIC ANALYTICS</div>
+          <div class="arch-main">
+            <strong>${isZh ? '跨资产量化监测与预期复盘引擎' : 'Cross-Asset Quantitative Monitoring & Review Engine'}</strong>
+            <p>${isZh
+              ? 'ETF AUM 份额贡献 vs 价格贡献归因 &amp; 机构底仓击穿预警 · 尾盘 30 分钟 5 因子异动评分 · 期货多周期分位 → A 股板块映射 · MA10 趋势持久性/流动性筛选 · 事前预期卡片（主/备选周期、仓位上限与三档情景应对路径）。'
+              : 'ETF share-vs-price AUM attribution & institutional floor alerts · 5-factor closing-30m anomaly score · Commodity quantile-to-A-share sector mapping · MA10 trend/liquidity screener · Pre-committed review cards with three-tier scenario responses.'}</p>
+          </div>
         </div>
-      </div>
-
-      <div class="story-callout">
-        <b>一个小原则：缺数就留空，绝不默认补零</b>
-        <p>“数据还没到达”和“市场真的走弱”是两回事。阻断补零后，页面顶部直接显示当日各张表的采集进度，数据没齐之前不会偷偷切到新交易日，也不把半成品数字喂给 AI 做总结。</p>
+        <div class="arch-arrow" aria-hidden="true">↓ ${isZh ? '统一脱敏代理 127.0.0.1:8791（PERSONAL_TRADES_TO_AI = false）' : 'Unified sanitized proxy 127.0.0.1:8791 (PERSONAL_TRADES_TO_AI = false)'}</div>
+        <div class="arch-layer arch-layer-ai">
+          <div class="arch-tag">LAYER 03 · GOVERNED AI AGENT</div>
+          <div class="arch-main">
+            <strong>${isZh ? '受控本地 AI 投研助手与护栏层' : 'Governed Local AI Research Agent & Guardrails'}</strong>
+            <p>${isZh
+              ? '按需触发三类高价值任务：① 盘后多维结构化复盘摘要；② 个股 K 线/财务/估值多空辩论（强制经过 number_fidelity / number_gate 数值校验拦截幻觉）；③ 权威监管白名单政策原文拆解（中国部委/交易所 + Fed / ECB / SEC）。'
+              : 'On-demand execution for three high-leverage tasks: (1) structured post-close synthesis; (2) single-stock bull/bear debate with mandatory number_fidelity / number_gate verification; (3) whitelisted official policy interpretation (Chinese ministries/exchanges + Fed / ECB / SEC).'}</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="story-section" id="m-ui">
-      <div class="chapter">02 / INTERFACE &amp; WORKFLOW</div>
-      <h2>把复盘真正要看的界面补齐</h2>
-      <div class="story-prose">
-        <p>指标对齐之后，我把平时复盘最费时间的三个动作直接做进了界面里，不用再在行情软件、表格和笔记之间来回切窗口：</p>
+    <section class="story-section" id="m-modules">
+      <div class="chapter">02 / CORE RESEARCH MODULES &amp; LIVE WORKBENCH</div>
+      <h2>${isZh ? '覆盖跨资产资金、全市场宽度与机构席位的四大核心模块' : 'Four research modules spanning cross-asset flows, breadth &amp; institutional seats'}</h2>
+
+      <div class="story-metrics-4">
+        <div><small>${isZh ? '全市场日线覆盖' : 'Equity Universe'}</small><strong>5,218</strong><span>${isZh ? 'MA10 趋势广度与流动性分层' : 'Trend breadth & liquidity'}</span></div>
+        <div><small>${isZh ? '跨市场期货映射' : 'Commodity Classes'}</small><strong>6 ${isZh ? '大类' : 'Groups'}</strong><span>${isZh ? '内外盘主力分位 → A 股板块' : 'Futures quantiles → A-shares'}</span></div>
+        <div><small>${isZh ? '席位资金回溯' : 'Seat-Flow Window'}</small><strong>50 ${isZh ? '交易日' : 'Days'}</strong><span>${isZh ? '沪深京龙虎榜与机构净买' : 'SH/SZ/BJ institutional net buy'}</span></div>
+        <div><small>${isZh ? '口径标准化治理' : 'Metric Governance'}</small><strong>12 ${isZh ? '项' : 'Metrics'}</strong><span>${isZh ? '缺失留空 · 齐备再切日' : 'No zero-fill · Atomic rollover'}</span></div>
       </div>
 
-      ${mirrorGalleryHtml(true)}
+      ${mirrorGalleryHtml(isZh)}
 
       <div class="mirror-feature-grid">
         <div class="mirror-feature-card">
-          <div class="mf-head"><span>01 · 双股同屏</span><b>同期高标 K 线与分时并排看</b></div>
-          <p>在「同期高标对比」里选两只同一天的强势股，直接并排展开日 K 和当日分时。谁先走强、谁在盘中分歧时扛住了回落，一眼就能对比出来，不再事后孤立看单只股票。</p>
+          <div class="mf-head"><span>01 · ${isZh ? '宽基 ETF 与机构底仓监测' : 'Broad-Based ETF & Institutional Floor'}</span><b>NationalTeamMonitor</b></div>
+          <p>${isZh
+            ? '追踪沪深宽基 ETF 每日份额净申赎（分大盘核心 / 成长小盘 / 对照组）、放量比、核心 vs 对照组剪刀差及尾盘 30 分钟异动（5 因子评分识别托举或降温）；结合基金定期报告机构持仓建立机构底仓击穿预警（belowInstFloor / minReducedYi），并将 AUM 变动拆解为份额贡献与价格贡献。'
+            : 'Tracks daily net creations/redemptions across large-cap core, growth/small-cap, and control ETFs, computing volume spikes, core-vs-control spreads, and a 5-factor closing-30m score. Pairs institutional filing baselines for floor-breach alerts with share-vs-price AUM attribution.'}</p>
         </div>
         <div class="mirror-feature-card">
-          <div class="mf-head"><span>02 · 10 日对手线</span><b>搜任意个股，还原同批竞争对手</b></div>
-          <p>输入股票名会自动定位到它的最高连板日，下方列出近 10 个交易日同涨跌幅限制下的市场最高板和 2 板以上领先对手，点一下对手名就能直接拉出同日双股对照。</p>
+          <div class="mf-head"><span>02 · ${isZh ? '跨市场商品映射与趋势筛选' : 'Commodities & Trend Screener'}</span><b>Commodities · TrendStocks</b></div>
+          <p>${isZh
+            ? '跟踪外盘与国内六大类期货主力连续合约（贵金属、能源、有色、黑色、化工、农产品）的多周期历史分位并建立 A 股对应板块映射（aShareLink）；股票端基于全市场 5,218 只标的日线，结合 MA10 持续天数、斜率、乖离率与 5 日均额（流动性容量）分层筛出趋势中军并量化全市场趋势宽度。'
+            : 'Monitors six global and domestic futures categories across multi-horizon quantiles with explicit A-share sector mappings (aShareLink). On equities, screens all 5,218 stocks on local bars by MA10 persistence, slope, deviation, and 5-day average turnover capacity.'}</p>
         </div>
         <div class="mirror-feature-card">
-          <div class="mf-head"><span>03 · 无跳转预览</span><b>情绪榜单里悬停看 K 线、点击看分时</b></div>
-          <p>在昨日强势股、连板天梯和题材列表里，鼠标悬停就能预览截至复盘日的不复权日 K，点击切到当日分时，把整体情绪和个股走势放在同一个视野里。</p>
+          <div class="mf-head"><span>03 · ${isZh ? '周期复盘与事前应对卡片' : 'Cycle Review & Pre-Committed Plans'}</span><b>CycleReview · LHB</b></div>
+          <p>${isZh
+            ? '在同一视图聚合指数均线 60 日分位、成交量能、全市场站上 MA10 宽度、宽基 ETF 申赎动向与近 50 日龙虎榜机构席位净买；支持通过每日复盘卡片事前锚定主/备选周期判断、仓位上限以及“超预期 / 符合预期 / 不及预期”三档应对路径，抑制盘中情绪化追涨杀跌。'
+            : 'Synthesizes index 60-day quantiles, volume regime, ≥MA10 breadth, ETF flows, and 50-day institutional seat net buys. Daily review cards pre-commit primary/fallback regime views, exposure caps, and three-tier response paths to curb intraday behavioral drift.'}</p>
         </div>
         <div class="mirror-feature-card">
-          <div class="mf-head"><span>04 · 交易日历驱动</span><b>盘后 15:15 / 15:35 自动存快照</b></div>
-          <p>盘中按 09:15–11:30 和 13:00–15:00 跟踪，休市自动静默；收盘后定时拉取并保存当日情绪、梯队与高标快照，回头复查历史行情时有稳定的原始记录。</p>
+          <div class="mf-head"><span>04 · ${isZh ? '数据可信度治理与原子切日' : 'Data Governance & Atomic Rollover'}</span><b>Completeness Gate</b></div>
+          <p>${isZh
+            ? '在底层清洗阶段统一全市场广度、两市成交额变化率等 12 项关键口径，彻底移除估算反推与缺失值默认补零逻辑；盘后按 A 股交易日历留存快照并监控各表采集进度，在核心表齐备前实行整站原子锁定，杜绝局部缺数触发误判。'
+            : 'Standardizes 12 core breadth and turnover metrics by eliminating proxy estimation and silent zero-fill defaults. Post-close snapshots track table-level completeness and hold an atomic rollover lock until all feeds settle.'}</p>
         </div>
       </div>
     </section>
 
-    <section class="story-section" id="m-eng">
-      <div class="chapter">03 / LOCAL SETUP &amp; AI INTEGRATION</div>
-      <h2>把本地运行和 AI 助手接稳：三个实在的工程决定</h2>
-      <div class="story-prose">
-        <p>工具做出来如果每天打开都要敲几行终端命令，或者过两周自己都改不动，很快就会吃灰。除了前端界面，我在底层主要处理了三件实际问题：</p>
-      </div>
+    <section class="story-section" id="m-ai">
+      <div class="chapter">03 / AI AGENT WORKFLOW &amp; FINTECH GUARDRAILS</div>
+      <h2>${isZh ? '面向买方投研场景的三项 AI 产品护栏设计' : 'Three production guardrails tailored for buy-side research AI'}</h2>
       <div class="story-evolution">
         <div>
-          <b>01 · API Key 绝不进前端</b>
-          <span>接入 DeepSeek 等模型做复盘整理时，把密钥和调用代理留在本地系统安全目录，浏览器里不存任何明文凭据；本地代理断开时直接报错提示，不静默切走。</span>
+          <b>01 · ${isZh ? '多空辩论 + number_gate 强制数值保真' : 'Bull/Bear Debate + Mandatory number_gate Verification'}</b>
+          <span>${isZh
+            ? '在个股深度研究模块（Debate.tsx）中，AI 读取本机已核验的 K 线、财务指标与估值分位，强制生成结构化多空双方论点而非单边唱多；输出返回前端前必须经过 number_fidelity / number_gate 数值核验层，交叉校验文本中引用的营收、估值与涨跌幅是否忠实于底表，从工程层面拦截金融幻觉。'
+            : 'In Debate.tsx, the agent ingests verified price, financial, and valuation snapshots to produce structured bull and bear theses rather than one-sided pitches. Every response passes through number_fidelity / number_gate to cross-check cited metrics against ground-truth tables before rendering.'}</span>
         </div>
         <div>
-          <b>02 · 点一下就能打开</b>
-          <span>把多个本地服务收成一个 macOS 桌面入口（明镜台.app），启动时自动检查端口和健康状态，已经跑着的服务直接复用，不用每天手动开终端。</span>
+          <b>02 · ${isZh ? '全球权威监管白名单检索（official_ai）' : 'Whitelisted Regulatory & Central-Bank Retrieval (official_ai)'}</b>
+          <span>${isZh
+            ? '针对宏观政策与行业监管催化，政策解读代理（official_ai.py / Research.tsx）仅允许检索国内外权威机构白名单（中国部委与三大交易所 + 美联储、欧央行、SEC 等官方信源），直接围绕政策原文做结构化影响拆解，隔离自媒体二手转述与情绪放大。'
+            : 'For macro and policy catalysts, official_ai.py restricts retrieval to a strict whitelist of primary institutions (Chinese ministries/exchanges, Federal Reserve, ECB, SEC), generating structured impact breakdowns grounded in primary releases rather than noisy commentary.'}</span>
         </div>
         <div>
-          <b>03 · 改动可重放、防误改</b>
-          <span>自己改过的源码单独收成可重放覆层并记下文件哈希。以后更新或继续迭代时，遇到意外变动会先停下来，不会把之前修好的口径覆盖掉。</span>
+          <b>03 · ${isZh ? '隐私硬隔离与凭据零暴露（127.0.0.1:8791）' : 'Hard Privacy Isolation & Zero Frontend Secrets'}</b>
+          <span>${isZh
+            ? '所有大模型请求统一收敛至本地脱敏代理（unified-ai），默认开启 PERSONAL_TRADES_TO_AI = false，系统级拦截个人成交与持仓明细外发至第三方模型接口；API 密钥仅驻留本机安全目录，浏览器端零明文存储，代理断联时显式报错不静默降级。'
+            : 'All model traffic routes through a local sanitization proxy (127.0.0.1:8791) with PERSONAL_TRADES_TO_AI = false enforced by default—blocking trade and position data from leaving the machine while keeping credentials strictly out of the browser.'}</span>
         </div>
       </div>
     </section>
 
-    <section class="story-section" id="m-limits">
-      <div class="chapter">04 / LIMITS &amp; NOTES</div>
-      <h2>能做什么、不能做什么</h2>
-      <div class="story-table">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:22%">维度</th>
-              <th style="width:42%">目前做到了什么</th>
-              <th style="width:36%">明确边界</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>数据与口径</strong></td>
-              <td>12 项情绪与量能指标已对照源码核验；每日盘后快照和齐备进度留存本机。</td>
-              <td>未接入第二家付费商业行情源交叉比对；历史缺失项直接留空。</td>
-            </tr>
-            <tr>
-              <td><strong>测试与运行</strong></td>
-              <td>前端构建、类型检查，以及 AI 代理、密钥隔离和状态同步核心测试通过，已在本地实机日常运行。</td>
-              <td>部分上游遗留全量测试未在限时内跑完，不记为通过。</td>
-            </tr>
-            <tr>
-              <td><strong>用途范围</strong></td>
-              <td>用于盘后复盘、同日标的横截面对比和 AI 辅助整理研究笔记。</td>
-              <td><strong>没有验证策略预测能力或收益</strong>，不含任何自动下单功能，不构成投资建议。</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
+    <section class="story-section" id="m-scope">
+      <div class="chapter">04 / DESIGN PHILOSOPHY &amp; SCOPE</div>
       <div class="story-conclusion">
-        <h3>做完这个工具留下的收获</h3>
-        <p>对我来说，明镜台和前面几个研究案例其实是一脉相承的：遇到不顺手、数字对不上的工具，不将就、不盲信，先把口径查清楚，再把重复的分析动作做成每天真能用得上的小系统。</p>
+        <h3>${isZh ? '定位与研究边界' : 'Scope &amp; Research Boundary'}</h3>
+        <p>${isZh
+          ? 'MirrorDesk 是我面向二级市场盘后研究独立整合与开发的本地 FinTech × AI 工作台，核心价值在于将跨资产资金监测、数据口径治理与防幻觉 AI 代理工程收束为一个高可信度闭环。系统严格限定于盘后研究、横截面筛选与政策/财报辅助整理，不含任何自动下单或实盘交易功能，亦不宣称策略预测能力或超额收益表现。'
+          : 'MirrorDesk is an independently built local FinTech × AI workbench designed to unify cross-asset flow monitoring, metric governance, and guardrail-protected AI synthesis into a dependable post-close workflow. It is strictly scoped to equity research and decision preparation—excluding automated trading and making no claims of live alpha or realized return.'}</p>
       </div>
 
-      <p style="margin-top:28px"><a class="secondary" href="#case-1">继续阅读：金融产品表现分析与风险监测 →</a></p>
+      <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="secondary" href="#case-7">${isZh ? '继续阅读：利率驱动债券底仓与“固收+” BL 配置实证' : 'Next: Yield-Curve Bond Core & Fixed-Income-Plus BL Study'} →</a>
+        <a class="secondary" href="#case-1">${isZh ? '查看 A 股指增超额归因与风险监测' : 'View A-Share Index Enhancement Attribution'} →</a>
+      </p>
     </section>
   </article>`;
 }
@@ -299,36 +210,18 @@ function bindMirror() {
   const titleEl = document.getElementById('mirror-screen-title');
   const capEl = document.getElementById('mirror-screen-cap');
   const rawEl = document.getElementById('mirror-screen-raw');
-  if (tabs.length && imgEl) {
-    tabs.forEach(tab => {
-      tab.onclick = () => {
-        const s = mirrorScreens[+tab.dataset.screenIdx];
-        if (!s) return;
-        const isZh = lang === 'zh';
-        tabs.forEach(t => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
-        imgEl.src = s.url;
-        imgEl.alt = isZh ? s.titleZh : s.titleEn;
-        if (titleEl) titleEl.textContent = isZh ? s.titleZh : s.titleEn;
-        if (capEl) capEl.textContent = isZh ? s.capZh : s.capEn;
-        if (rawEl) rawEl.href = s.url;
-      };
-    });
-  }
-  const btns = document.querySelectorAll('[data-audit-filter]');
-  const rows = document.querySelectorAll('#mirror-audit-tbody tr');
-  const countEl = document.getElementById('mirror-audit-count');
-  if (!btns.length || !rows.length) return;
-  btns.forEach(btn => {
-    btn.onclick = () => {
-      const f = btn.dataset.auditFilter;
-      btns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-      let visible = 0;
-      rows.forEach(r => {
-        const match = f === 'all' || r.dataset.auditType === f;
-        r.hidden = !match;
-        if (match) visible++;
-      });
-      if (countEl) countEl.textContent = `显示 ${visible} / ${rows.length} 项`;
+  if (!tabs.length || !imgEl) return;
+  tabs.forEach(tab => {
+    tab.onclick = () => {
+      const s = mirrorScreens[+tab.dataset.screenIdx];
+      if (!s) return;
+      const isZh = lang === 'zh';
+      tabs.forEach(t => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+      imgEl.src = s.url;
+      imgEl.alt = isZh ? s.titleZh : s.titleEn;
+      if (titleEl) titleEl.textContent = isZh ? s.titleZh : s.titleEn;
+      if (capEl) capEl.textContent = isZh ? s.capZh : s.capEn;
+      if (rawEl) rawEl.href = s.url;
     };
   });
 }
