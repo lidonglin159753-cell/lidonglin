@@ -65,16 +65,16 @@ function mirrorFeaturedCard() {
         </div>
       </div>
       <div class="tags">
-        <span>${t('宽基 ETF · 期货板块联动', 'ETF Flows · Futures Link')}</span>
-        <span>${t('20 个硬科技产业拆解', '20 Industry Boards')}</span>
-        <span>${t('AI 研报解读与多空推演', 'AI Reports & Debate')}</span>
-        <span>FastAPI · React · TypeScript</span>
+        <span>Orchestrator-Worker · Multi-Agent</span>
+        <span>${t('自建金融 MCP Server', 'Finance MCP Server')}</span>
+        <span>${t('实时联网精读 · 异构双模型对抗', 'Live Web + Dual-Model Debate')}</span>
+        <span>FastAPI · React · SQLite</span>
       </div>
-      <div class="project-link">${t('查看明镜台实机界面与投研模块拆解', 'View live workbench UI & research modules')}<span>↗</span></div>
+      <div class="project-link">${t('查看 AI 投委会实机界面与投研模块拆解', 'View live AI Research Squad UI & modules')}<span>↗</span></div>
     </div>
     <div class="featured-visual" aria-hidden="true">
-      <div class="fv-top"><span>MIRRORDESK · LIVE WORKBENCH</span><b>${t('投研框架 × AI 工具', 'Investing × AI')}</b></div>
-      <div class="fv-preview"><img src="mirror/trend.png" alt="${t('明镜台全市场趋势与流动性筛选实机界面', 'MirrorDesk 5,218-stock trend and liquidity screener')}" loading="lazy"></div>
+      <div class="fv-top"><span>MIRRORDESK · AI RESEARCH SQUAD</span><b>${t('异构双模型 · 2分钟出Memo', 'Dual-Model · 2m Memo')}</b></div>
+      <div class="fv-preview"><img src="mirror/research-squad.png" alt="${t('明镜台 AI 投委会异构双模型深度行研实机界面', 'MirrorDesk AI Research Squad live workbench UI')}" loading="lazy"></div>
       <div class="fv-metrics">
         <div><small>${t('产业链覆盖', 'Sectors')}</small><strong>20</strong><span>${t('AI算力/半导体/机器人等', 'AI, Semi, Robotics...')}</span></div>
         <div><small>${t('跨市场联动', 'Commodities')}</small><strong>6 ${t('大类', 'Groups')}</strong><span>${t('期货分位 → A股板块', 'Futures → A-shares')}</span></div>

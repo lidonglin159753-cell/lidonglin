@@ -1,7 +1,16 @@
 const mirrorScreens = [
   {
-    tabZh: '01 全市场趋势广度与流动性筛选',
-    tabEn: '01 Market Breadth & Liquidity Screener',
+    tabZh: '01 AI 投委会（异构双模型深度行研）',
+    tabEn: '01 AI Research Squad (Dual-Model)',
+    url: 'mirror/research-squad.png',
+    titleZh: '明镜台 · AI 投委会（Orchestrator-Worker 异构双模型 + 30 天复盘库）',
+    titleEn: 'MirrorDesk · AI Research Squad (Orchestrator-Worker + 30-Day Journal)',
+    capZh: '实机界面：输入任意赛道或公司（如“AI算力液冷产业链”），系统自动拆词并发抓取 26 条实时中英文财经报道并精读正文；DeepSeek 并行拆解产业链与公司商业化，异构模型（gpt-6.2-sol）发起反向预期差质询并合成一页买方 Memo，全量写入 SQLite 30 天复盘库。',
+    capEn: 'Live workbench UI: enters any sector or ticker (e.g., AI Liquid Cooling), fetches 26 live CN/EN financial sources with deep article reading, runs parallel DeepSeek supply-chain/company workers + heterogeneous contrarian critique (gpt-6.2-sol), and saves to a 30-day SQLite review journal.'
+  },
+  {
+    tabZh: '02 全市场趋势广度与流动性筛选',
+    tabEn: '02 Market Breadth & Liquidity Screener',
     url: 'mirror/trend.png',
     titleZh: '明镜台 · 全市场 5,218 只标的 MA10 趋势与流动性筛选',
     titleEn: 'MirrorDesk · 5,218-Stock Trend Persistence & Liquidity Screener',
@@ -9,22 +18,13 @@ const mirrorScreens = [
     capEn: 'Live workbench UI: gauges overall market health via ≥MA10 breadth (2,801 / 5,218), then screens liquid trend leaders by MA10 persistence, slope, 20-day momentum, deviation, and 5-day average turnover, with one-click AI review.'
   },
   {
-    tabZh: '02 龙虎榜与机构席位资金流向',
-    tabEn: '02 Institutional Seat Flows (LHB)',
+    tabZh: '03 龙虎榜与机构席位资金流向',
+    tabEn: '03 Institutional Seat Flows (LHB)',
     url: 'mirror/lhb.png',
     titleZh: '明镜台 · 近 50 日龙虎榜与机构席位净买跟踪',
     titleEn: 'MirrorDesk · 50-Day Institutional Seat Net-Buy Monitor',
     capZh: '实机界面：跟踪近 50 个交易日沪深京龙虎榜与机构席位明细，直观呈现当日上榜家数（74 只）、机构介入个股（39 只）与机构净买额（+3.76 亿），帮我快速识别真正在吸引机构资金的主线方向。',
     capEn: 'Live workbench UI: tracks 50 trading days of SH/SZ/BJ exchange disclosures—surfacing listed names (74), institution-participated equities (39), and net institutional inflows (+376M RMB) to spot where smart money concentrates.'
-  },
-  {
-    tabZh: '03 跨周期盘面与情绪节奏监控',
-    tabEn: '03 Cross-Cycle Market Rhythm Monitor',
-    url: 'mirror/highboard.png',
-    titleZh: '明镜台 · 跨周期盘面节奏与主线轮动视图',
-    titleEn: 'MirrorDesk · Cross-Cycle Market Rhythm & Sector Rotation View',
-    capZh: '实机界面：把分散在多个终端的跨周期盘面状态收拢到同一视图，盘后几分钟就能把大盘节奏、风格强弱和板块轮动脉络看清楚，省去大量机械翻页的时间。',
-    capEn: 'Live workbench UI: consolidates multi-timeframe market rhythm and sector rotation into a single view so post-close market diagnosis takes minutes instead of hopping across terminals.'
   }
 ];
 
@@ -182,7 +182,13 @@ function mirrorCase() {
     </section>
 
     <section class="story-section" id="m-scope">
-      <div class="chapter">04 / WHY THIS PROJECT MATTERS</div>
+      <div class="chapter">04 / LIVE SAMPLE OUTPUT · AI LIQUID COOLING (2026-12-03)</div>
+      <div class="story-conclusion" style="margin-bottom:24px">
+        <h3>${isZh ? '实测产出样板：2 分钟自动生成《AI 算力液冷产业链》买方 Memo' : 'Live Output Sample: AI Liquid Cooling Supply Chain Memo (2 mins)'}</h3>
+        <p>${isZh
+          ? '输入赛道“AI算力液冷产业链”后，系统自动拆词并发抓取 26 条实时中英文财经报道（上海证券报 / 财联社 / 时代周报等）并精读 3 篇正文；DeepSeek 并行拆解产业链上下游与核心公司，异构模型（gpt-6.2-sol）发起反向挑战并合成结论：<strong>“看多冷板式液冷渗透，不追独立 CDU 厂商普涨；白名单多供挡不住比价，申菱 20 亿扩产未锁批量订单先扛折旧，跨平台复购的上游泵厂与整机柜预制化才是预期差。”</strong> 全文自动写入 SQLite 30 天复盘库。'
+          : 'Given "AI Liquid Cooling Supply Chain", the squad fetched 26 live CN/EN financial sources, deep-read 3 full articles, ran parallel DeepSeek supply-chain & company analysis plus heterogeneous contrarian critique (gpt-6.2-sol), and produced an actionable buy-side memo saved to the 30-day SQLite journal.'}</p>
+      </div>
       <div class="story-conclusion">
         <h3>${isZh ? '想法 → AI 实现 → 投研复利' : 'Investing Ideas → AI Execution → Research Compounding'}</h3>
         <p>${isZh
