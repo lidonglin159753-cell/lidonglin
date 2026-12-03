@@ -194,7 +194,7 @@ function profileSection() {
       <div class="v23-cta-actions">
         <a class="v23-btn-light" href="downloads/Donglin_Li_Finance_Research_Resume.pdf" target="_blank" rel="noopener">${t('金融投研版 PDF ↗', 'Finance PDF ↗')}</a>
         <a class="v23-btn-light" href="downloads/Donglin_Li_AI_FinTech_Product_Resume.pdf" target="_blank" rel="noopener">${t('AI 产品版 PDF ↗', 'AI Product PDF ↗')}</a>
-        <a class="v23-btn-solid" href="mailto:226020461@link.cuhk.edu.cn">226020461@link.cuhk.edu.cn ↗</a>
+        <a class="v23-btn-solid" href="mailto:19924250672@163.com">19924250672@163.com ↗</a>
       </div>
     </div>
   </section>`;
@@ -212,7 +212,7 @@ function home() {
       <div class="actions v23-hero-actions">
         <a class="primary" href="downloads/Donglin_Li_Finance_Research_Resume.pdf" target="_blank" rel="noopener">${t('下载金融投研版 PDF', 'Finance Research PDF')} <span>↓</span></a>
         <a class="secondary v23-btn-ai" href="downloads/Donglin_Li_AI_FinTech_Product_Resume.pdf" target="_blank" rel="noopener">${t('下载 AI/金融产品版 PDF', 'AI & FinTech PM PDF')} <span>↓</span></a>
-        <button type="button" class="secondary copy-email-btn" id="copy-email-hero" data-email="226020461@link.cuhk.edu.cn">${t('复制邮箱', 'Copy Email')}</button>
+        <button type="button" class="secondary copy-email-btn" id="copy-email-hero" data-email="19924250672@163.com">${t('复制邮箱', 'Copy Email')}</button>
       </div>
     </div>
     <div class="v23-proof-grid" aria-label="Key verifiable highlights">
@@ -324,7 +324,7 @@ function resume() {
   <article class="resume">
     <div class="eyebrow">RÉSUMÉ · AVAILABLE DEC 20 (5 DAYS/WK, 5 MONTHS)</div>
     <h1>${t('李东霖｜金融投研与 AI 产品简历', 'Donglin Li | Finance Research &amp; AI Product Résumé')}</h1>
-    <p class="resume-contact">226020461@link.cuhk.edu.cn · ${t('现居深圳 · 12月20日可到岗（5天/周，5个月）', 'Shenzhen · Available Dec 20 (5d/wk, 5m)')} · IELTS 7.0</p>
+    <p class="resume-contact">19924250672@163.com · ${t('现居深圳 · 12月20日可到岗（5天/周，5个月）', 'Shenzhen · Available Dec 20 (5d/wk, 5m)')} · IELTS 7.0</p>
     <h2>${t('教育背景', 'Education')}</h2>
     <p>${t('香港中文大学（深圳）｜商业分析硕士｜2026.09—2028.06（预计）', 'CUHK-Shenzhen | M.S. in Business Analytics | Sep 2026–Jun 2028 (Expected)')}</p>
     <p>${t('华南师范大学｜金融学本科｜2022.09—2026.06', 'South China Normal University | B.A. in Finance | Sep 2022–Jun 2026')}</p>
@@ -364,7 +364,7 @@ function resume() {
 function bindCopyButtons() {
   document.querySelectorAll('.copy-email-btn').forEach((btn) => {
     btn.onclick = async () => {
-      const email = btn.dataset.email || '226020461@link.cuhk.edu.cn';
+      const email = btn.dataset.email || '19924250672@163.com';
       try {
         await navigator.clipboard.writeText(email);
         const orig = btn.textContent;
