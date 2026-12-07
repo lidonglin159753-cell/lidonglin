@@ -410,6 +410,7 @@ function render() {
   bindGiftRight();
   bindCopyButtons();
   bindTrackFilter();
+  if (window.__dlTrack) window.__dlTrack('pageview');
   if (!/^#part-/.test(hash)) {
     requestAnimationFrame(() => {
       if (hash === '#projects' || hash === '#background' || hash === '#about') document.querySelector(hash)?.scrollIntoView();

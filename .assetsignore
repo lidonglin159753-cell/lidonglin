@@ -4,3 +4,5 @@
 .nojekyll
 mirror-v17.html
 mirror-v17-backup.js
+edge-functions
+edge-functions/**
