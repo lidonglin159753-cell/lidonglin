@@ -110,19 +110,7 @@ function ecomCard() {
 function trackProjects(filter) {
   const cards = [
     { track: ['finance', 'ai'], html: mirrorFeaturedCard() },
-    { track: ['finance'], html: fixedIncomeCard().replace('<a class="project ', '<a class="project " data-track="finance" ') },
-    {
-      track: ['finance', 'ai'],
-      html: `<a class="project" data-track="finance ai" href="#case-1">${visual(0)}<div class="project-body"><div class="project-meta">03 / ${t('量化研究 · 口径审计与风险监测', 'QUANT RESEARCH · AUDIT & RISK')}</div><h3>${titles[0][lang === 'zh' ? 0 : 1].replace('\n', '<br>')}</h3><p>${desc[0][lang === 'zh' ? 0 : 1]}</p><div class="tags">${getTags()[0].map((v) => `<span>${v}</span>`).join('')}</div><div class="project-link">${t('阅读完整量化实证与七图复盘', 'Read 7-chart empirical audit')}<span>↗</span></div></div></a>`
-    },
-    {
-      track: ['finance'],
-      html: `<a class="project" data-track="finance" href="#case-2">${visual(1)}<div class="project-body"><div class="project-meta">04 / ${t('一级市场行研 · AI 芯片与半导体', 'PRIMARY MARKET · AI CHIPS & SEMI')}</div><h3>${titles[1][lang === 'zh' ? 0 : 1].replace('\n', '<br>')}</h3><p>${desc[1][lang === 'zh' ? 0 : 1]}</p><div class="tags">${getTags()[1].map((v) => `<span>${v}</span>`).join('')}</div><div class="project-link">${t('查看硬科技行研框架', 'View hard-tech framework')}<span>↗</span></div></div></a>`
-    },
-    {
-      track: ['finance'],
-      html: `<a class="project" data-track="finance" href="#case-3">${visual(2)}<div class="project-body"><div class="project-meta">05 / ${t('投前尽调 · 可行性与风控核查', 'PRE-INVESTMENT DD · FEASIBILITY')}</div><h3>${titles[2][lang === 'zh' ? 0 : 1].replace('\n', '<br>')}</h3><p>${desc[2][lang === 'zh' ? 0 : 1]}</p><div class="tags">${getTags()[2].map((v) => `<span>${v}</span>`).join('')}</div><div class="project-link">${t('查看可行性核查案例', 'View feasibility case')}<span>↗</span></div></div></a>`
-    },
+    { track: ['finance'], html: iba6102Card() },
     { track: ['ai'], html: routebuddyCard() },
     { track: ['ai'], html: giftrightCard() },
     { track: ['ai'], html: ecomCard() }
@@ -289,7 +277,7 @@ function home() {
         <span>${t('按你的招聘岗位切换视角，每项均附真实图表、实机界面或脱敏方法框架', 'Switch by hiring track — every case includes live UI, charts, or auditable methodology')}</span>
       </div>
       <div class="v23-filter-tabs" role="tablist" aria-label="Track filter">
-        <button type="button" class="v23-tab ${activeTrack === 'all' ? 'active' : ''}" data-filter="all">${t('全部精选 (8)', 'All (8)')}</button>
+        <button type="button" class="v23-tab ${activeTrack === 'all' ? 'active' : ''}" data-filter="all">${t('全部精选 (5)', 'All (5)')}</button>
         <button type="button" class="v23-tab ${activeTrack === 'finance' ? 'active' : ''}" data-filter="finance">${t('金融投研 · 战投 · 量化', 'Finance · VC · Quant')}</button>
         <button type="button" class="v23-tab ${activeTrack === 'ai' ? 'active' : ''}" data-filter="ai">${t('AI 产品 · 金融科技', 'AI & FinTech Product')}</button>
       </div>
@@ -437,17 +425,16 @@ function render() {
   const m = hash.match(/^#case-([123])$/);
   const isMirror = hash === '#case-5' || hash === '#case-5-internet';
   const isRouteBuddy = hash === '#case-6';
-  const isFixedIncome = hash === '#case-7';
+  const isIba6102 = hash === '#case-iba6102' || hash === '#case-7';
   const isGiftRight = hash === '#case-8';
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.querySelectorAll('[data-zh]').forEach((el) => { el.textContent = el.dataset[lang]; });
   document.getElementById('lang').innerHTML = lang === 'zh' ? 'EN <span>↗</span>' : '中文 <span>↗</span>';
-  document.getElementById('app').innerHTML = isGiftRight ? giftrightCase() : isFixedIncome ? fixedIncomeCase() : isRouteBuddy ? routebuddyCase() : isMirror ? mirrorCase() : m ? detail(+m[1] - 1) : hash === '#resume' ? resume() : home();
-  document.title = (isGiftRight ? t('GiftRight · 智能送礼决策系统', 'GiftRight · AI Gift Decision System') : isFixedIncome ? t('固收+ 利率曲线与 BL 资产配置实证', 'Fixed-Income-Plus Yield Curve & BL Study') : isRouteBuddy ? t('RouteBuddy · 本地生活 AI 决策引擎', 'RouteBuddy · Local-Life AI Decision Engine') : isMirror ? t('明镜台 · MirrorDesk 机构投研与 AI 工作台', 'MirrorDesk · FinTech & AI Workbench') : m ? titles[+m[1] - 1][lang === 'zh' ? 0 : 1].replace('\n', lang === 'zh' ? '' : ' ') : t('李东霖 · 金融投研与 AI 产品作品集', 'Donglin Li · Finance & AI Portfolio')) + ' · Portfolio';
+  document.getElementById('app').innerHTML = isGiftRight ? giftrightCase() : isIba6102 ? iba6102Case() : isRouteBuddy ? routebuddyCase() : isMirror ? mirrorCase() : m ? detail(+m[1] - 1) : hash === '#resume' ? resume() : home();
+  document.title = (isGiftRight ? t('GiftRight · 智能送礼决策系统', 'GiftRight · AI Gift Decision System') : isIba6102 ? t('IBA6102 v2 · 固收+ 四阶段量化配置与约束型 BL', 'IBA6102 v2 · Fixed-Income+ Constrained BL') : isRouteBuddy ? t('RouteBuddy · 本地生活 AI 决策引擎', 'RouteBuddy · Local-Life AI Decision Engine') : isMirror ? t('明镜台 · MirrorDesk 机构投研与 AI 工作台', 'MirrorDesk · FinTech & AI Workbench') : m ? titles[+m[1] - 1][lang === 'zh' ? 0 : 1].replace('\n', lang === 'zh' ? '' : ' ') : t('李东霖 · 金融投研与 AI 产品作品集', 'Donglin Li · Finance & AI Portfolio')) + ' · Portfolio';
   document.querySelectorAll('[data-section]').forEach((a) => { a.onclick = (e) => { e.preventDefault(); document.getElementById(a.dataset.section)?.scrollIntoView(); }; });
   document.querySelectorAll('[data-fin-section]').forEach((a) => { a.onclick = (e) => { e.preventDefault(); document.getElementById(a.dataset.finSection)?.scrollIntoView(); }; });
   bindFinance();
-  bindFixedIncome();
   bindMirror();
   bindRouteBuddy();
   bindGiftRight();
