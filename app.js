@@ -200,6 +200,47 @@ function profileSection() {
   </section>`;
 }
 
+function reportsSection() {
+  return `<section class="reports-section" id="reports">
+    <div class="section-heading">
+      <div>
+        <h2>${t('独立深度研报代表作（PDF）', 'Flagship Research Reports (PDF)')}<small>WRITING SAMPLES</small></h2>
+        <span>${t('对标中金/中信首次覆盖与华泰金工量化专题框架，均基于公开/实证数据独立撰稿，点击直接在线阅读或下载', 'Institutional-grade equity & quant research samples built on verifiable public/empirical data — click to read or download PDF')}</span>
+      </div>
+    </div>
+    <div class="report-cards">
+      <a class="report-card report-cicc" href="downloads/AMEC_688012_Initiation_Research_Report.pdf" target="_blank" rel="noopener">
+        <div class="report-top">
+          <span class="report-badge badge-cicc">${t('首次覆盖深度报告 · 10页', 'EQUITY INITIATION · 10P')}</span>
+          <span class="report-meta">688012.SH · 2026.12</span>
+        </div>
+        <h3>${t('中微公司（688012.SH）：穿透财务噪声与研发前置周期，刻蚀龙头迈向多品类平台化', 'AMEC (688012.SH): Penetrating Earnings Noise &amp; Front-Loaded R&amp;D as Etch Leader Scales Into Platform')}</h3>
+        <p>${t('沿“签单→发出商品→产线验收→确收→回款”穿透 90.84 亿存货与 22.64 亿合同负债；剥离非经常投资收益拆解 16.23 亿扣非主业，附 8 张矢量图、2026E–2028E 分业务预测、敏感性矩阵与 PS/研发还原 PE 双轨估值。', 'Penetrates RMB 9.08B inventory vs. contract liabilities, strips out non-recurring equity gains to isolate core profitability, with 8 vector charts, 2026E–2028E segment forecast, sensitivity matrix, and dual-track valuation.')}</p>
+        <div class="tags">
+          <span>${t('半导体设备 · 刻蚀/LPCVD', 'Semi Equipment · Etch/CVD')}</span>
+          <span>${t('财务穿透与敏感性矩阵', 'Financial DD & Sensitivity')}</span>
+          <span>${t('PS + 研发还原 PE', 'PS + R&D-Adjusted PE')}</span>
+        </div>
+        <div class="report-cta">${t('在线阅读 / 下载完整 PDF 研报（10页）', 'Read / Download Full PDF Report (10p)')} <span>↗</span></div>
+      </a>
+      <a class="report-card report-htsc" href="downloads/AShare_Index_Enhancement_Quant_Research_Report.pdf" target="_blank" rel="noopener">
+        <div class="report-top">
+          <span class="report-badge badge-htsc">${t('金融工程专题报告 · 7页', 'QUANT MONOGRAPH · 7P')}</span>
+          <span class="report-meta">CSI 300 / 500 / 1000 · 2026.12</span>
+        </div>
+        <h3>${t('A 股指数增强超额收益口径审计、风格归因稳健性与风险监测评估', 'A-Share Index Enhancement: Return Reconciliation, Style Attribution &amp; Risk Monitoring')}</h3>
+        <p>${t('逐笔核验 1,118 笔超额收益定义并量化分红偏差（2.33–4.78 bp）；1,087 区间控制规模与逐年留一检验将沪深 300 微盘系数由 0.0459 证伪至 −0.0126；附 7 张真实实证图、CORP 概率分解与 126 项复核审计。', 'Audits 1,118 excess-return intervals (2.33–4.78 bp dividend spread), falsifies spurious CSI 300 microcap exposure (0.0459 → −0.0126) across 1,087 LOO intervals, with 7 empirical charts, CORP decomposition, and 126 checks.')}</p>
+        <div class="tags">
+          <span>${t('1,118 笔口径校准', '1,118 Interval Audit')}</span>
+          <span>${t('规模控制与留一检验', 'Size Control & LOO')}</span>
+          <span>${t('CORP 校准与复核成本', 'CORP & Review Cost')}</span>
+        </div>
+        <div class="report-cta">${t('在线阅读 / 下载完整 PDF 研报（7页）', 'Read / Download Full PDF Report (7p)')} <span>↗</span></div>
+      </a>
+    </div>
+  </section>`;
+}
+
 function home() {
   return `<section class="hero v23-hero">
     <div class="v23-hero-left">
@@ -238,6 +279,8 @@ function home() {
       </a>
     </div>
   </section>
+
+  ${reportsSection()}
 
   <section id="projects">
     <div class="section-heading v23-proj-head">
@@ -413,7 +456,7 @@ function render() {
   if (window.__dlTrack) window.__dlTrack('pageview');
   if (!/^#part-/.test(hash)) {
     requestAnimationFrame(() => {
-      if (hash === '#projects' || hash === '#background' || hash === '#about') document.querySelector(hash)?.scrollIntoView();
+      if (hash === '#reports' || hash === '#projects' || hash === '#background' || hash === '#about') document.querySelector(hash)?.scrollIntoView();
       else window.scrollTo(0, 0);
     });
   }
